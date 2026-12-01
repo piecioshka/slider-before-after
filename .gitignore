@@ -4,3 +4,6 @@ npm-debug.log
 coverage/
 
 dist/
+
+# temporary files
+tmp/

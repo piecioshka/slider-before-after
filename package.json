@@ -9,12 +9,14 @@
         "url": "https://piecioshka.pl/"
     },
     "scripts": {
-        "lint": "eslint ."
+        "lint": "eslint .",
+        "test": "vitest run"
     },
-    "dependencies": {},
     "devDependencies": {
         "eslint": "^6.8.0",
-        "eslint-config-piecioshka": "^2.0.2"
+        "eslint-config-piecioshka": "^2.0.2",
+        "happy-dom": "^21.0.4",
+        "vitest": "^5.1.2"
     },
     "repository": {
         "type": "git",
@@ -38,5 +40,5 @@
         "images",
         "no dependencies"
     ],
-    "main": "./index.js"
+    "main": "./src/scripts/slider-before-after.js"
 }

@@ -37,10 +37,10 @@ In HTML structure:
 ```html
 <div class="slider-before-after">
     <div class="slider-before-image">
-        <img src="https://placeskull.com/200/200/5CBB88" alt=""/>
+        <img src="https://picsum.photos/id/1015/400/250?grayscale" alt=""/>
     </div>
     <div class="slider-after-image">
-        <img src="https://placeskull.com/200/200/435466" alt=""/>
+        <img src="https://picsum.photos/id/1015/400/250" alt=""/>
     </div>
     <input type="range" class="slider-track"/>
 </div>
@@ -64,8 +64,17 @@ or in component:
 ```javascript
 require('slider-before-after/src/styles/main.css');
 require('slider-before-after/src/styles/custom-range-input.css');
-require('slider-before-after');
+const { setup, autorun } = require('slider-before-after');
 ```
+
+In the browser every `.slider-before-after` element is set up automatically after the page loads. Requiring the package on the server (SSR) is safe: it does nothing without a DOM.
+
+### API
+
+- `setup({ $el, defaultValue = 33 })` - set up one slider element and return `{ destroy() }`. Calling it again for the same element returns the same instance.
+- `autorun()` - set up every `.slider-before-after` element on the page, skipping the ones already set up. Call it after adding sliders dynamically (e.g. in an SPA).
+
+With a `<script>` tag the same functions are available as `window.SliderBeforeAfter`.
 
 ## License
 
