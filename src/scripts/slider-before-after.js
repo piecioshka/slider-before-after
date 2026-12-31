@@ -128,6 +128,9 @@
 
         const instance = {
             destroy() {
+                if (instances.get($slider) !== instance) {
+                    return;
+                }
                 stopTrack();
                 stopSize();
                 instances.delete($slider);
