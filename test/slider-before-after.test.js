@@ -97,6 +97,21 @@ describe('slider-before-after', () => {
         expect(slider.setup({ $el })).not.toBe(instance);
     });
 
+    it('does not destroy a replacement instance through a stale handle', () => {
+        const $el = createSlider();
+        const first = slider.setup({ $el });
+        first.destroy();
+        const replacement = slider.setup({ $el, defaultValue: 50 });
+        first.destroy();
+
+        expect(slider.setup({ $el })).toBe(replacement);
+        move($el, 90);
+        expect(after($el)).toBe('90%');
+        replacement.destroy();
+        move($el, 70);
+        expect(after($el)).toBe('90%');
+    });
+
     it('gives the range input an accessible name', () => {
         const $el = createSlider();
         slider.setup({ $el });
